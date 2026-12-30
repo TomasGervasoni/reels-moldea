@@ -1,0 +1,29 @@
+name: Voces
+on:
+  workflow_dispatch:
+    inputs:
+      episodio:
+        description: "El episodio.json completo"
+        required: true
+permissions:
+  contents: write
+concurrency: voces
+jobs:
+  voces:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - run: pip install -q requests
+      - env:
+          EPISODIO: ${{ inputs.episodio }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          printf '%s' "$EPISODIO" > /tmp/e.json
+          python serie/voces.py /tmp/e.json /tmp/sale
+      - env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp/sale && git init -q -b voces && git add -A
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Voces"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" voces

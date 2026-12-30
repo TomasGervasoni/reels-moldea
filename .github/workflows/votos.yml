@@ -1,0 +1,22 @@
+name: Votos
+on:
+  workflow_dispatch:
+    inputs:
+      carpeta:
+        description: "Carpeta publicada, por ejemplo 001"
+        required: true
+permissions:
+  contents: read
+jobs:
+  votos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - run: pip install -q requests
+      - env:
+          CARPETA: ${{ inputs.carpeta }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+        run: python serie/publicar.py votos "$CARPETA"
