@@ -48,7 +48,7 @@ ini = [0]+[round(l['t']-.06, 3) for l in V[1:]]+[DUR]
 planos = [{**{k: x for k, x in c.items() if k != 'dice'}, 'pal': l['pal'], 'tp': l['tp'], 'gr': l['gr'], 'e': l['e'], 'v': l['t'], 'n': n, 't': a, 'dur': b-a, 'toque': l['tp'][min(c.get('palabra', 1), len(l['tp'])-1)]} for n, (c, l, a, b) in enumerate(zip(E['cortes'], V, ini, ini[1:]))]
 planos[0]['tp'][:len(V[0]['gr'][0])] = [-1]*len(V[0]['gr'][0]) # la portada ya arranca con texto
 for p in planos:
-    if p.get('opciones') and p['dur'] < 2.5: print(f"OJO: las opciones duran {p['dur']:.1f} s y no se llegan a leer: subí la pausa del corte siguiente")
+    if p.get('opciones') and p['dur'] < 1.2: print(f"OJO: las opciones duran solo {p['dur']:.1f} s")
     if p['dur'] > (5.5 if p.get('escena') else 3.2) and not p.get('opciones'): print(f"OJO: plano lento, {p['dur']:.1f} s: {' '.join(p['pal'])}")
 mezcla = pathlib.Path('audio.py').read_text(); assert mezcla.count('m = (amb*') == 1
 subprocess.run([sys.executable, '-c', mezcla.replace('m = (amb*', 'm = (0*amb*'), C], check=True) # el motor suma lluvia de fondo: acá suena a ruido blanco

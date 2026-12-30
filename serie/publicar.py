@@ -1,12 +1,12 @@
-"""Publica la parte que sigue en Instagram y en Facebook. Hasta dos por día: una desde el mediodía y otra desde las 18 h. Uso: publicar.py CARPETA_CON_NNN | publicar.py votos NNN. Corre en GitHub Actions."""
+"""Publica la parte que sigue en Instagram y en Facebook. Como mucho una por día. Uso: publicar.py CARPETA_CON_NNN | publicar.py votos NNN. Corre en GitHub Actions."""
 import csv, json, os, sys, time
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 V, GRAPH, REGISTRO = "v26.0", "https://graph.facebook.com/v26.0", Path(__file__).with_name("publicados.csv")
-def siguiente(filas, hoy, hora):
-    """Número de carpeta que toca, o None si ya salió lo de este turno: una hasta las 18 h y dos después."""
-    return None if sum(f["fecha"] == hoy for f in filas) >= (2 if hora >= 18 else 1) else max((int(f["carpeta"]) for f in filas), default=0) + 1
+def siguiente(filas, hoy):
+    """Número de carpeta que toca, o None si hoy ya salió una."""
+    return None if any(f["fecha"] == hoy for f in filas) else max((int(f["carpeta"]) for f in filas), default=0) + 1
 def gana(a, b):
     """La opción con más likes en Instagram. Empate: A."""
     return "b" if b > a else "a"
@@ -67,8 +67,8 @@ def facebook(pagina, video, texto):
     paso(upload_phase="finish", video_id=ini["video_id"], video_state="PUBLISHED", description=texto); return ini["video_id"]
 def main(cola):
     with REGISTRO.open(encoding="utf-8") as f: filas = list(csv.DictReader(f))
-    ahora = datetime.now(ZoneInfo("America/Argentina/Cordoba")); hoy = str(ahora.date()); n = siguiente(filas, "" if os.environ.get("FORZAR") else hoy, ahora.hour)
-    if n is None: return print("ya salió lo de este turno")
+    hoy = str(datetime.now(ZoneInfo("America/Argentina/Cordoba")).date()); n = siguiente(filas, "" if os.environ.get("FORZAR") else hoy)
+    if n is None: return print("hoy ya salió una")
     c = Path(cola) / f"{n:03}"
     if not (c / "video.mp4").exists(): return print(f"::warning::la carpeta {n:03} todavía no está lista")
     texto, video = (c / "texto.txt").read_text(encoding="utf-8").strip(), (c / "video.mp4").read_bytes()

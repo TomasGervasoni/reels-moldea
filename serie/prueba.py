@@ -2,8 +2,7 @@
 from publicar import gana, opciones_de, siguiente
 from voces import cuerpo
 f = [{"fecha": "2027-01-01", "carpeta": "001"}, {"fecha": "2027-01-02", "carpeta": "024"}]
-assert siguiente([], "2027-01-01", 12) == 1 and siguiente(f, "2027-01-02", 17) is None and siguiente(f, "2027-01-02", 18) == 25 and siguiente(f, "2027-01-03", 12) == 25
-assert siguiente(f + [{"fecha": "2027-01-02", "carpeta": "025"}], "2027-01-02", 23) is None
+assert siguiente([], "2027-01-01") == 1 and siguiente(f, "2027-01-02") is None and siguiente(f, "2027-01-03") == 25
 assert opciones_de({"cortes": [{}, {"opciones": ["x", "y"]}]}) == {"a": "x", "b": "y"} and opciones_de({"cortes": [{}]}) is None
 assert gana(3, 3) == "a" and gana(0, 0) == "a" and gana(2, 3) == "b" and gana(4, 3) == "a"
 uno = {"direccion": "d", "gemini": {"n": "Sadachbia"}, "cortes": [{"dice": ["n", "m", "Hola."]}, {"dice": ["n", "m", "Chau."]}]}
@@ -13,3 +12,6 @@ assert len(cuerpo(dos, "gemini-3.8-flash-tts")["input"][0]["content"]) == 3 and 
 try: cuerpo({**uno, "gemini": {"x": "Puck"}}, "gemini-3.8-flash-tts"); raise SystemExit("aceptó un personaje sin voz")
 except AssertionError: pass
 print("bien")
+from cortar import repartir
+assert repartir([(0, 50), (90, 140), (150, 200), (260, 310)], ["holahola", "holaholaholahola", "holahola"]) == [(0, 1), (1, 3), (3, 4)] and repartir([(0, 50)], ["a", "b"]) is None
+print("cortes bien")
