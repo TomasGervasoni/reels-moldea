@@ -25,6 +25,8 @@ def votos(carpeta):
     assert fila, f"la carpeta {carpeta} no está publicada"
     a, b = (api("GET", fila[k], fields="like_count").get("like_count", 0) if fila[k] else 0 for k in ("opcion_a", "opcion_b"))
     print(f"VOTOS {carpeta}: A {a}, B {b}. Gana {gana(a, b).upper()}")
+    try: print(f"VOTOS seguidores: {seguidores(cuentas()[1])}")
+    except Exception as e: print(f"::warning::no se pudieron leer los seguidores: {e}")
 def api(metodo, ruta, **datos):
     import requests
     r = requests.request(metodo, f"{GRAPH}/{ruta}", headers={"Authorization": f"Bearer {os.environ['META_TOKEN']}"}, **{"params" if metodo == "GET" else "data": datos}, timeout=60)
@@ -39,11 +41,16 @@ def subir(url, token, video):
     import requests
     r = requests.post(url, data=video, timeout=300, headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(video))})
     if not r.ok: raise RuntimeError(f"Meta no aceptó el video, {r.status_code}: {r.text[:300]}")
-def instagram(cuenta, video, texto, tapa):
+def seguidores(cuenta): return api("GET", cuenta, fields="followers_count").get("followers_count", 0)
+def de_prueba(pedida, cuantos):
+    """Reel de prueba: lo ven primero los que no siguen la cuenta, y si anda bien Instagram lo pasa a todos. Pide 200 seguidores; con menos sale normal."""
+    return {"trial_params": json.dumps({"graduation_strategy": "SS_PERFORMANCE"})} if pedida and cuantos >= 200 else {}
+def instagram(cuenta, video, texto, tapa, prueba=False):
     import requests
+    extra = de_prueba(prueba, seguidores(cuenta) if prueba else 0)
     portada = {"cover_url": tapa} if tapa and requests.head(tapa, timeout=30).ok else {"thumb_offset": "1000"}  # la tapa diseñada solo se puede leer si el repo es público
     for intento in range(4):  # la subida a veces falla del lado de Instagram: cada intento usa un contenedor nuevo y nada se publica hasta el final
-        cont = api("POST", f"{cuenta}/media", media_type="REELS", upload_type="resumable", caption=texto, is_ai_generated="true", **portada)["id"]
+        cont = api("POST", f"{cuenta}/media", media_type="REELS", upload_type="resumable", caption=texto, is_ai_generated="true", **portada, **extra)["id"]
         try: subir(f"https://rupload.facebook.com/ig-api-upload/{V}/{cont}", os.environ["META_TOKEN"], video); break
         except RuntimeError as e:
             print(f"::warning::intento {intento + 1}: {e}")
@@ -73,8 +80,8 @@ def main(cola):
     if not (c / "video.mp4").exists(): return print(f"::warning::la carpeta {n:03} todavía no está lista")
     texto, video = (c / "texto.txt").read_text(encoding="utf-8").strip(), (c / "video.mp4").read_bytes()
     assert texto and len(texto) <= 2200, "falta el texto o es demasiado largo"
-    opciones = opciones_de(json.loads((c / "episodio.json").read_text(encoding="utf-8"))); fb = ""; falla = False
-    pagina, cuenta = cuentas(); ig = instagram(cuenta, video, texto, f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/cola/{n:03}/portada.jpg")
+    e = json.loads((c / "episodio.json").read_text(encoding="utf-8")); opciones = opciones_de(e); fb = ""; falla = False
+    pagina, cuenta = cuentas(); ig = instagram(cuenta, video, texto, f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/cola/{n:03}/portada.jpg", e.get("prueba"))
     try: fb = facebook(pagina, video, texto)
     except Exception as e: print(f"::error::salió en Instagram pero no en Facebook (reintentar con la opción facebook): {e}"); falla = True
     with REGISTRO.open("a", newline="", encoding="utf-8") as f: csv.writer(f).writerow([hoy, f"{n:03}", ig, fb, *(comentar(ig, opciones) if opciones else ("", ""))])

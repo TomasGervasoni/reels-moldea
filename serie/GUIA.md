@@ -24,4 +24,5 @@ cd serie && bash preparar.sh && python3 prueba.py && bash ../../moldea-voz/prepa
 - Solo funciona con la variable `PUBLICAR` en `true`. Para frenar, `false`.
 - Secrets: `GEMINI_API_KEY` (voces) y `META_TOKEN`. La clave de Meta tiene que ver una sola página, la de Moldea; si ve otra, no publica.
 - Cada reel termina con A o B, y el siguiente sigue la que ganó.
+- **Reels de prueba** (los ven primero los que no siguen la cuenta): `"prueba": true` en `episodio.json`. Instagram pide 200 seguidores; con menos sale como reel normal. `votos.sh` muestra cuántos hay. Al llegar a 200, avisale a Tomás en el mensaje del día; no lo actives sin que él lo pida. Nunca se probó publicar uno.
 - **Si la voz de Tomás no se puede hacer** (falla `preparar.sh` o `convertir.py`, o alguna frase no se entiende ni con la otra toma), usá las tomas de Gemini tal cual salen de `lanzar.sh`. Lo pidió él: mejor con la voz de Gemini que no publicar.
