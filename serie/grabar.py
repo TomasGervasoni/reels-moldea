@@ -1,6 +1,6 @@
 """Filma una demo de la web de Moldea en vertical, con voz, música y efectos: 720x1280 a 30 fps.
 Se corre dentro de la carpeta del motor de serie-3d: python3 grabar.py episodios/NNN /ruta/a/moldea-web/index.html
-Cada corte de episodio.json suma a "dice" y "pausa": "foco" (selector), "tocar" (botón) y "palabra" en que lo toca, "demo", "grande", "opciones", "escena" (dibujo de escenas.js)."""
+Cada corte de episodio.json suma a "dice" y "pausa": "foco" (selector), "tocar" (botón) y "palabra" en que lo toca, "demo", "grande", "opciones" (con "titulo", cuántas palabras van en grande, y "lee", en qué palabra la voz nombra cada una), "escena" (dibujo de escenas.js)."""
 import subprocess, sys, pathlib
 from tiempos import *
 from playwright.sync_api import sync_playwright
@@ -23,7 +23,7 @@ const caja=e=>{const t=app().style.transform;app().style.transform='none';const 
 const lejos=()=>{const o=[],e=P.foco&&v().querySelector(P.foco);if(e)for(let x=e;x!=v();x=x.parentElement)for(const y of x.parentElement.children)if(y!=x)o.push(y);return o};
 window.plano=p=>{P=p;hecho=false;antes=aro;tapa0=tapa;if(p.demo)$(`[data-tab="${p.demo}"]`).click();
  if(p.foco&&!v().querySelector(p.foco))throw Error('No existe '+p.foco);
- v().className=/chat|ia/.test(p.foco||'')?'ia':'';$('#rot').className=p.grande?'grande':'';$('#rot').innerHTML='';for(const w of p.pal.slice(0,p.escena||p.foco?0:99)){const s=document.createElement('span');s.textContent=w.replace(/[,.]$/,'');$('#rot').append(s)}
+ v().className=/chat|ia/.test(p.foco||'')?'ia':'';$('#rot').className=p.grande?'grande':'';$('#rot').innerHTML='';for(const w of p.pal.slice(0,p.escena||p.foco?0:p.titulo||99)){const s=document.createElement('span');s.textContent=w.replace(/[,.]$/,'');$('#rot').append(s)}
  $('#ops').innerHTML=(p.opciones||[]).map((o,i)=>`<div class="glass"><b>${'AB'[i]}</b>${o}</div>`).join('');
  return Math.max(0,...[...v().querySelectorAll('.item,.horas,.chat')].map(e=>e.getBoundingClientRect().bottom))};
 const grupo=t=>{let n=0;P.gr.forEach((x,i)=>{if(t>=P.tp[x[0]]-.06)n=i});const x=P.gr[n],r=$('#rot');if(r.dataset.n!=P.n+'-'+n){r.dataset.n=P.n+'-'+n;r.innerHTML='';for(const i of x){const s=document.createElement('span');s.textContent=P.pal[i].replace(/[,.:]$/,'');s.dataset.i=i;r.append(s)}}};
@@ -40,7 +40,7 @@ window.cuadro=t=>{const q=t-P.t,k=sale(q/.26),d=q/P.dur;
  const z=(P.foco?L(.95,1,k)+.025*d:L(.9,.96,k)+.03*d);app().style.transform=`translateY(${L(P.grande?0:18,0,k)}px) scale(${z})`;
  $('#fondo').style.transform=`translate(${Math.sin(t*.9)*16}px,${Math.cos(t*.7)*18}px) rotate(${Math.sin(t*.5)*3}deg) scale(${1+.03*Math.sin(t*1.3)})`;
  [...$('#rot').children].forEach((s,j)=>{const i=s.dataset.i??j,x=(t-P.tp[i]+.06)/.2;s.style.opacity=S(x*2);s.style.transform=`translateY(${L(22,0,salta(x))}px) scale(${L(.7,1,salta(x))})`});
- [...$('#ops').children].forEach((s,i)=>{const x=(q-.45-i*.22)/.28;s.style.opacity=S(x*2);s.style.transform=`translateX(${L(60,0,salta(x))}px)`});
+ [...$('#ops').children].forEach((s,i)=>{const x=(q-.45-i*.22)/.28;s.style.opacity=S(x*2);const w=P.lee,on=w&&t>=P.tp[w[i]]-.06&&!(t>=P.tp[w[i+1]]-.06),l=on?sale((t-P.tp[w[i]]+.06)/.2):0;s.style.transform=`translateX(${L(60,0,salta(x))}px) scale(${1+.05*l})`;s.style.boxShadow=l?`0 0 0 ${2*l}px #fff,0 0 ${26*l}px rgba(255,255,255,.55)`:'';if(w&&!on&&t>=P.tp[w[0]]-.06)s.style.opacity=.5});
  $('#rot').style.transformOrigin='0 50%';const h=[...$('#rot').children].filter((s,j)=>t>=P.tp[s.dataset.i??j]-.06).pop();[...$('#rot').children].forEach(s=>s.style.color=(P.escena||P.foco)&&s!=h?'#c2c9d1':'#fff');$('#rot').style.transform=`scale(${.96+.07*Math.min(1,q/2)})`;
  const D=$('#dedo');D.style.opacity=0;if(P.tocar){const b=$(P.tocar).getBoundingClientRect(),y=(t-P.toque);const c=sale((y+.4)/.35);D.style.left=L(330,b.left+b.width/2,c)+'px';D.style.top=L(600,b.top+b.height/2,c)+'px';D.style.opacity=S((y+.4)/.1)*S((.45-y)/.15);D.style.transform=`scale(${1-.35*S(1-Math.abs(y)/.09)})`}}}"""
 sale, mudo = f'{C}/video.mp4', f'{C}/mudo.mp4'
