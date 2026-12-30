@@ -6,7 +6,7 @@
  "gemini": {
   "n": "Sadachbia"
  },
- "direccion": "Un chico argentino de 24 años, acento rioplatense, charlando, cercano y despierto, como si le explicara algo a un amigo que tiene un negocio. Ágil, de corrido, con entonación espontánea y sonriendo apenas. Nada de locutor ni de publicidad",
+ "direccion": "Narrador joven argentino, con energía, cómplice, ritmo rápido, sin pausas largas",
  "ritmo": {
   "bpm": 118,
   "vol": 0.75
@@ -15,7 +15,7 @@
   {
    "dice": [
     "n",
-    "charlando, cercano y despierto, como si le explicara algo a un amigo que tiene un negocio. Ágil, de corrido, con entonación espontánea y sonriendo apenas. Nada de locutor ni de publicidad",
+    "narrador joven, con energía, cómplice, rápido",
     "¿Por qué se te pierden pedidos, si anotás todo en un cuaderno?"
    ],
    "pausa": 0.07,
@@ -25,7 +25,7 @@
   {
    "dice": [
     "n",
-    "charlando, cercano y despierto, como si le explicara algo a un amigo que tiene un negocio. Ágil, de corrido, con entonación espontánea y sonriendo apenas. Nada de locutor ni de publicidad",
+    "narrador joven, con energía, cómplice, rápido",
     "Porque el cuaderno no te avisa. Esto sí."
    ],
    "pausa": 0.07,
@@ -34,7 +34,7 @@
   {
    "dice": [
     "n",
-    "charlando, cercano y despierto, como si le explicara algo a un amigo que tiene un negocio. Ágil, de corrido, con entonación espontánea y sonriendo apenas. Nada de locutor ni de publicidad",
+    "narrador joven, con energía, cómplice, rápido",
     "Acá entran todos los pedidos."
    ],
    "pausa": 0.07,
@@ -44,7 +44,7 @@
   {
    "dice": [
     "n",
-    "charlando, cercano y despierto, como si le explicara algo a un amigo que tiene un negocio. Ágil, de corrido, con entonación espontánea y sonriendo apenas. Nada de locutor ni de publicidad",
+    "narrador joven, con energía, cómplice, rápido",
     "Un toque, y avanza."
    ],
    "pausa": 0.07,
@@ -55,7 +55,7 @@
   {
    "dice": [
     "n",
-    "charlando, cercano y despierto, como si le explicara algo a un amigo que tiene un negocio. Ágil, de corrido, con entonación espontánea y sonriendo apenas. Nada de locutor ni de publicidad",
+    "narrador joven, con energía, cómplice, rápido",
     "Acá ves cuánto vendiste."
    ],
    "pausa": 0.07,
@@ -64,7 +64,7 @@
   {
    "dice": [
     "n",
-    "charlando, cercano y despierto, como si le explicara algo a un amigo que tiene un negocio. Ágil, de corrido, con entonación espontánea y sonriendo apenas. Nada de locutor ni de publicidad",
+    "narrador joven, con energía, cómplice, rápido",
     "Los turnos no se pisan:"
    ],
    "pausa": 0.07,
@@ -74,7 +74,7 @@
   {
    "dice": [
     "n",
-    "charlando, cercano y despierto, como si le explicara algo a un amigo que tiene un negocio. Ágil, de corrido, con entonación espontánea y sonriendo apenas. Nada de locutor ni de publicidad",
+    "narrador joven, con energía, cómplice, rápido",
     "un horario, una sola reserva."
    ],
    "pausa": 0.07,
@@ -85,7 +85,7 @@
   {
    "dice": [
     "n",
-    "charlando, cercano y despierto, como si le explicara algo a un amigo que tiene un negocio. Ágil, de corrido, con entonación espontánea y sonriendo apenas. Nada de locutor ni de publicidad",
+    "narrador joven, con energía, cómplice, rápido",
     "El stock baja solo,"
    ],
    "pausa": 0.07,
@@ -97,7 +97,7 @@
   {
    "dice": [
     "n",
-    "charlando, cercano y despierto, como si le explicara algo a un amigo que tiene un negocio. Ágil, de corrido, con entonación espontánea y sonriendo apenas. Nada de locutor ni de publicidad",
+    "narrador joven, con energía, cómplice, rápido",
     "y le preguntás qué comprar."
    ],
    "pausa": 0.07,
@@ -108,7 +108,7 @@
   {
    "dice": [
     "n",
-    "charlando, cercano y despierto, como si le explicara algo a un amigo que tiene un negocio. Ágil, de corrido, con entonación espontánea y sonriendo apenas. Nada de locutor ni de publicidad",
+    "narrador joven, con energía, cómplice, rápido",
     "¿Y en tu negocio? Se arma según cómo trabajás vos."
    ],
    "pausa": 0.07,
@@ -118,7 +118,7 @@
   {
    "dice": [
     "n",
-    "charlando, cercano y despierto, como si le explicara algo a un amigo que tiene un negocio. Ágil, de corrido, con entonación espontánea y sonriendo apenas. Nada de locutor ni de publicidad",
+    "narrador joven, con energía, cómplice, rápido",
     "¿Qué te muestro mañana? Votá."
    ],
    "pausa": 0.07,
@@ -131,7 +131,7 @@
   {
    "dice": [
     "n",
-    "charlando, cercano y despierto, como si le explicara algo a un amigo que tiene un negocio. Ágil, de corrido, con entonación espontánea y sonriendo apenas. Nada de locutor ni de publicidad",
+    "narrador joven, con energía, cómplice, rápido",
     "Y si querés un software a medida, contame tu caso. Link en la bio."
    ],
    "pausa": 0.07,
