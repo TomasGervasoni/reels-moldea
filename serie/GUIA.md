@@ -14,7 +14,7 @@ cd serie && bash preparar.sh && python3 prueba.py && bash ../../moldea-voz/prepa
 5. `python3 tiempos.py episodios/NNN && python3 grabar.py episodios/NNN ../../moldea-web/index.html`. Mirá `hoja.png` y corregí lo que avise con OJO.
 6. Escribí `texto.txt` (modelo: el de la 001): gancho, una o dos líneas, "Votá A o B en los comentarios" si hay opciones, "Link en la bio", "Animación y voz hechas con IA" y hasta 7 hashtags.
 7. `bash guardar.sh NNN`: queda en la rama `cola` y sale sola. Si algo no pasó el control, no lo guardes: es preferible que un día no salga.
-8. Agregá el renglón en `historia.md` y subí a `main` solo `episodio.json`, `texto.txt` e `historia.md`.
+8. Agregá el renglón en `historia.md` y subí a `main` solo `episodio.json`, `texto.txt`, `historia.md` y, si dibujaste una escena nueva, `escenas.js`.
 
 **Este repo es público:** nunca claves, audios de Tomás ni su voz convertida suelta.
 
