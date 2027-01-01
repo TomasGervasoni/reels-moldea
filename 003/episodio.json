@@ -1,0 +1,253 @@
+{
+ "titulo": "EL CUADERNO",
+ "numero": 3,
+ "claro": true,
+ "cola": 0,
+ "gemini": {
+  "n": "Sadachbia"
+ },
+ "direccion": "Narrador joven argentino, con energía, cómplice, ritmo rápido, sin pausas largas",
+ "ritmo": {
+  "bpm": 118,
+  "vol": 0.75
+ },
+ "cortes": [
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "¿Por qué una página sale ciento cincuenta dólares, y un sistema, mil?"
+   ],
+   "pausa": 0.03,
+   "escena": "precios",
+   "precio": [
+    5,
+    11
+   ]
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "Porque no pagás la pantalla: pagás lo de atrás."
+   ],
+   "pausa": 0.03,
+   "escena": "atras",
+   "abre": 4
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "La página solo muestra."
+   ],
+   "pausa": 0.03,
+   "escena": "pagina"
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "El sistema junta los pedidos."
+   ],
+   "pausa": 0.03,
+   "demo": "pedidos",
+   "foco": ".lista"
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "Suma lo que vendiste."
+   ],
+   "pausa": 0.03,
+   "foco": ".kpis"
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "Reserva los turnos."
+   ],
+   "pausa": 0.03,
+   "demo": "turnos",
+   "foco": "[data-hora='10:00']",
+   "tocar": "[data-hora='10:00']",
+   "palabra": 0
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "Y baja el stock solo."
+   ],
+   "pausa": 0.03,
+   "demo": "stock",
+   "foco": ".item:nth-child(2)",
+   "tocar": "[data-vender='1']",
+   "palabra": 1
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "¿Y vos, cuál necesitás?"
+   ],
+   "pausa": 0.03,
+   "escena": "duda"
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "¿Vendés poco? Con la página te alcanza."
+   ],
+   "pausa": 0.03,
+   "escena": "poco"
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "¿Perdés pedidos? Ahí conviene el sistema."
+   ],
+   "pausa": 0.03,
+   "escena": "cuaderno"
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "¿Qué te muestro mañana? Votá."
+   ],
+   "pausa": 0.03,
+   "grande": true,
+   "opciones": [
+    "Turnos sin choques",
+    "Stock que avisa solo"
+   ]
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "Y si querés un software a medida, contame tu caso. Te dejo el link en el perfil."
+   ],
+   "pausa": 0.03,
+   "escena": "cierre",
+   "vuelta": "precios",
+   "precio": [
+    0,
+    0
+   ]
+  }
+ ],
+ "sonidos": [
+  {
+   "tipo": "golpe",
+   "en": 0,
+   "vol": 0.5
+  },
+  {
+   "tipo": "pop",
+   "en": {
+    "linea": 0,
+    "palabra": 5
+   }
+  },
+  {
+   "tipo": "bien",
+   "en": {
+    "linea": 0,
+    "palabra": 11
+   }
+  },
+  {
+   "tipo": "barrido",
+   "en": {
+    "linea": 1,
+    "mas": -0.1
+   }
+  },
+  {
+   "tipo": "pop",
+   "en": {
+    "linea": 1,
+    "palabra": 4
+   }
+  },
+  {
+   "tipo": "pop",
+   "en": {
+    "linea": 2
+   }
+  },
+  {
+   "tipo": "barrido",
+   "en": {
+    "linea": 3,
+    "mas": -0.1
+   }
+  },
+  {
+   "tipo": "pop",
+   "en": {
+    "linea": 4
+   }
+  },
+  {
+   "tipo": "clic",
+   "en": {
+    "linea": 5,
+    "palabra": 0
+   }
+  },
+  {
+   "tipo": "clic",
+   "en": {
+    "linea": 6,
+    "palabra": 1
+   }
+  },
+  {
+   "tipo": "barrido",
+   "en": {
+    "linea": 7,
+    "mas": -0.1
+   }
+  },
+  {
+   "tipo": "bien",
+   "en": {
+    "linea": 8,
+    "palabra": 6
+   }
+  },
+  {
+   "tipo": "pop",
+   "en": {
+    "linea": 9
+   }
+  },
+  {
+   "tipo": "golpe",
+   "en": {
+    "linea": 10
+   },
+   "vol": 0.5
+  },
+  {
+   "tipo": "pop",
+   "en": {
+    "linea": 11
+   }
+  },
+  {
+   "tipo": "bien",
+   "en": {
+    "linea": 11,
+    "palabra": 13
+   }
+  }
+ ]
+}

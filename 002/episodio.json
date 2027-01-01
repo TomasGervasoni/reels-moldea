@@ -1,0 +1,222 @@
+{
+ "titulo": "EL CUADERNO",
+ "numero": 2,
+ "claro": true,
+ "cola": 0,
+ "gemini": {
+  "n": "Sadachbia"
+ },
+ "direccion": "Narrador joven argentino, con energía, cómplice, ritmo rápido, sin pausas largas",
+ "ritmo": {
+  "bpm": 118,
+  "vol": 0.75
+ },
+ "cortes": [
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "¿Seguís copiando a mano los pedidos de PedidosYa?"
+   ],
+   "pausa": 0.07,
+   "escena": "copiar"
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "Hoy toca PedidosYa: conectado a tu sistema, el pedido entra solo."
+   ],
+   "pausa": 0.07,
+   "escena": "conecta"
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "Aparece acá, con todos los demás."
+   ],
+   "pausa": 0.07,
+   "demo": "pedidos",
+   "foco": ".lista"
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "Este vino de PedidosYa,"
+   ],
+   "pausa": 0.07,
+   "foco": ".item:nth-child(2)"
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "y este otro, de WhatsApp."
+   ],
+   "pausa": 0.07,
+   "foco": ".item:nth-child(3)"
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "Un toque, y ya está listo."
+   ],
+   "pausa": 0.07,
+   "foco": ".item:nth-child(2)",
+   "tocar": "[data-ped='41']",
+   "palabra": 1
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "Y lo vendido hoy, todo junto."
+   ],
+   "pausa": 0.07,
+   "foco": ".kpis"
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "¿Y tu local? Si ya está en PedidosYa, lo vemos."
+   ],
+   "pausa": 0.07,
+   "escena": "duda",
+   "sinPrecio": true
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "¿Qué te muestro mañana? Votá."
+   ],
+   "pausa": 0.07,
+   "grande": true,
+   "opciones": [
+    "Cuánto sale un sistema",
+    "Stock que avisa solo"
+   ]
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "Y si querés un software a medida, contame tu caso. Te dejo el link en el perfil."
+   ],
+   "pausa": 0.07,
+   "escena": "cierre",
+   "vuelta": "copiar"
+  }
+ ],
+ "sonidos": [
+  {
+   "tipo": "golpe",
+   "en": 0,
+   "vol": 0.5
+  },
+  {
+   "tipo": "pop",
+   "en": 0.5
+  },
+  {
+   "tipo": "pop",
+   "en": 1.1
+  },
+  {
+   "tipo": "pop",
+   "en": 1.7
+  },
+  {
+   "tipo": "barrido",
+   "en": {
+    "linea": 1,
+    "mas": -0.1
+   }
+  },
+  {
+   "tipo": "clic",
+   "en": {
+    "linea": 1,
+    "palabra": 3
+   }
+  },
+  {
+   "tipo": "bien",
+   "en": {
+    "linea": 1,
+    "palabra": 9
+   }
+  },
+  {
+   "tipo": "barrido",
+   "en": {
+    "linea": 2,
+    "mas": -0.1
+   }
+  },
+  {
+   "tipo": "pop",
+   "en": {
+    "linea": 3
+   }
+  },
+  {
+   "tipo": "pop",
+   "en": {
+    "linea": 4
+   }
+  },
+  {
+   "tipo": "clic",
+   "en": {
+    "linea": 5,
+    "palabra": 1
+   }
+  },
+  {
+   "tipo": "bien",
+   "en": {
+    "linea": 5,
+    "palabra": 1,
+    "mas": 0.15
+   }
+  },
+  {
+   "tipo": "pop",
+   "en": {
+    "linea": 6
+   }
+  },
+  {
+   "tipo": "barrido",
+   "en": {
+    "linea": 7,
+    "mas": -0.1
+   }
+  },
+  {
+   "tipo": "golpe",
+   "en": {
+    "linea": 8
+   },
+   "vol": 0.5
+  },
+  {
+   "tipo": "pop",
+   "en": {
+    "linea": 9
+   }
+  },
+  {
+   "tipo": "bien",
+   "en": {
+    "linea": 9,
+    "palabra": 13
+   }
+  }
+ ]
+}

@@ -1,0 +1,247 @@
+{
+ "titulo": "EL CUADERNO",
+ "numero": 1,
+ "claro": true,
+ "cola": 0,
+ "gemini": {
+  "n": "Sadachbia"
+ },
+ "direccion": "Narrador joven argentino, con energía, cómplice, ritmo rápido, sin pausas largas",
+ "ritmo": {
+  "bpm": 118,
+  "vol": 0.75
+ },
+ "cortes": [
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "¿Por qué se te pierden pedidos, si anotás todo en un cuaderno?"
+   ],
+   "pausa": 0.07,
+   "escena": "cuaderno",
+   "sinPrecio": true
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "Porque el cuaderno no te avisa. Esto sí."
+   ],
+   "pausa": 0.07,
+   "escena": "presenta"
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "Acá entran todos los pedidos."
+   ],
+   "pausa": 0.07,
+   "demo": "pedidos",
+   "foco": ".lista"
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "Un toque, y avanza."
+   ],
+   "pausa": 0.07,
+   "foco": ".item:first-child",
+   "tocar": "[data-ped='42']",
+   "palabra": 2
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "Acá ves cuánto vendiste."
+   ],
+   "pausa": 0.07,
+   "foco": ".kpis"
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "Los turnos no se pisan:"
+   ],
+   "pausa": 0.07,
+   "demo": "turnos",
+   "foco": ".horas"
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "un horario, una sola reserva."
+   ],
+   "pausa": 0.07,
+   "foco": "[data-hora='10:00']",
+   "tocar": "[data-hora='10:00']",
+   "palabra": 3
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "El stock baja solo,"
+   ],
+   "pausa": 0.07,
+   "demo": "stock",
+   "foco": ".item:nth-child(2)",
+   "tocar": "[data-vender='1']",
+   "palabra": 2
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "y le preguntás qué comprar."
+   ],
+   "pausa": 0.07,
+   "foco": ".chat",
+   "tocar": "[data-ia]",
+   "palabra": 2
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "¿Y en tu negocio? Se arma según cómo trabajás vos."
+   ],
+   "pausa": 0.07,
+   "escena": "duda",
+   "sinPrecio": true
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "¿Qué te muestro mañana? Votá."
+   ],
+   "pausa": 0.07,
+   "grande": true,
+   "opciones": [
+    "Cuánto sale un sistema",
+    "PedidosYa, conectado solo"
+   ]
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice, rápido",
+    "Y si querés un software a medida, contame tu caso. Link en la bio."
+   ],
+   "pausa": 0.07,
+   "escena": "cierre",
+   "vuelta": "cuaderno"
+  }
+ ],
+ "sonidos": [
+  {
+   "tipo": "golpe",
+   "en": 0,
+   "vol": 0.5
+  },
+  {
+   "tipo": "tela",
+   "en": 0.4
+  },
+  {
+   "tipo": "tela",
+   "en": 0.9
+  },
+  {
+   "tipo": "bien",
+   "en": {
+    "linea": 1,
+    "palabra": 6
+   }
+  },
+  {
+   "tipo": "barrido",
+   "en": {
+    "linea": 2,
+    "mas": -0.1
+   }
+  },
+  {
+   "tipo": "clic",
+   "en": {
+    "linea": 3,
+    "palabra": 2
+   }
+  },
+  {
+   "tipo": "pop",
+   "en": {
+    "linea": 4
+   }
+  },
+  {
+   "tipo": "barrido",
+   "en": {
+    "linea": 5,
+    "mas": -0.1
+   }
+  },
+  {
+   "tipo": "clic",
+   "en": {
+    "linea": 6,
+    "palabra": 3
+   }
+  },
+  {
+   "tipo": "clic",
+   "en": {
+    "linea": 7,
+    "palabra": 2
+   }
+  },
+  {
+   "tipo": "clic",
+   "en": {
+    "linea": 8,
+    "palabra": 2
+   }
+  },
+  {
+   "tipo": "bien",
+   "en": {
+    "linea": 8,
+    "palabra": 2,
+    "mas": 0.15
+   }
+  },
+  {
+   "tipo": "barrido",
+   "en": {
+    "linea": 9,
+    "mas": -0.1
+   }
+  },
+  {
+   "tipo": "golpe",
+   "en": {
+    "linea": 10
+   },
+   "vol": 0.5
+  },
+  {
+   "tipo": "pop",
+   "en": {
+    "linea": 11
+   }
+  },
+  {
+   "tipo": "bien",
+   "en": {
+    "linea": 11,
+    "palabra": 10
+   }
+  }
+ ]
+}
