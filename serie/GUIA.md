@@ -25,3 +25,14 @@ cd serie && bash preparar.sh && python3 prueba.py
 - Secrets: `GEMINI_API_KEY` (voces) y `META_TOKEN`. La clave de Meta tiene que ver una sola página, la de Moldea; si ve otra, no publica.
 - Cada reel termina con A o B, y el siguiente sigue la que ganó.
 - **Reels de prueba** (los ven primero los que no siguen la cuenta): `"prueba": true` en `episodio.json`. Instagram pide 200 seguidores; con menos sale como reel normal. `votos.sh` muestra cuántos hay. Al llegar a 200, avisale a Tomás en el mensaje del día; no lo actives sin que él lo pida. Nunca se probó publicar uno.
+
+## Se arma sola: guiones por adelantado (desde enero de 2027)
+
+Para no gastar Claude en cada parte, `producir.sh` (flujo `producir.yml`) la arma sola en GitHub Actions la mañana en que sale: lee los votos, graba las voces, corta, filma, controla (claridad 0.88 o más, 720x1280 a 30 fps, cerca de -14 LUFS) y la deja en la cola. Claude solo escribe los guiones, una vez por semana, varios de una vez.
+- Cada parte va en `episodios/NNN/`. Si la anterior tiene votación, dos versiones: `episodio-a.json` y `texto-a.txt` (si ganó A), `episodio-b.json` y `texto-b.txt` (si ganó B). Sin votación, `episodio.json` y `texto.txt`.
+- Las dos versiones cambian solo el arranque, que cuenta lo elegido, y después se juntan: mismo resto y mismas `opciones`. Así la parte siguiente sirve para los dos caminos y la historia no se abre en ramas.
+- `"sin_votos"`: la primera frase para cuando no hubo votos, se empató o no se pudieron leer ("Hoy: …"). Reemplaza la que dice "Ustedes eligieron…". El texto de la publicación nunca nombra un resultado ni una cantidad de votos.
+- `"tapa"`: segundo de la portada.
+- Antes de subir cada versión, corré `tiempos.py` sin voces y `grabar.py` y mirá la hoja: es el único control con ojos.
+- El flujo anota en `historia.md` qué ganó en cada parte hecha sola: leelo antes de escribir la tanda que sigue.
+- Si falta el guion de la parte que toca, ese día no sale nada y el flujo falla, y GitHub avisa por mail. Con `PRODUCIR` en `false` (variable del repo) no corre.

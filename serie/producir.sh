@@ -26,13 +26,16 @@ EOF
 elif [ -f $C/episodio.json ]; then echo "- $N (hecha sola)" >> historia.md
 else echo "::error::Falta el guion de la parte $N (episodios/$N). Hay que escribirlo con Claude."; exit 1; fi
 [ -s $C/texto.txt ] || { echo "::error::falta $C/texto.txt"; exit 1; }
-python3 voces.py $C/episodio.json $C/tomas
-python3 cortar.py $C/episodio.json "$C/tomas/voz-dialogo-*.wav" $C/voces | tee /tmp/partir.txt
-cl=$(grep -oP 'claridad \K[0-9.]+' /tmp/partir.txt | sort -n | tail -1)
-if python3 -c "import sys; sys.exit(float('${cl:-0}') >= .88)"; then  # el corte rápido no alcanzó: el que prueba todo
-  python3 partir.py $C/episodio.json "$C/tomas/voz-dialogo-*.wav" $C/voces | tee /tmp/partir.txt
+for ronda in 1 2; do  # si la voz no sale clara, se graba otra vez y se elige la mejor de todas las tomas
+  python3 voces.py $C/episodio.json $C/tomas/$ronda || { [ $ronda = 1 ] && exit 1; break; }  # sin cupo para regrabar: queda la primera
+  python3 cortar.py $C/episodio.json "$C/tomas/*/voz-dialogo-*.wav" $C/voces | tee /tmp/partir.txt
   cl=$(grep -oP 'claridad \K[0-9.]+' /tmp/partir.txt | sort -n | tail -1)
-fi
+  if python3 -c "import sys; sys.exit(float('${cl:-0}') >= .88)"; then  # el corte rápido no alcanzó: el que prueba todo
+    python3 partir.py $C/episodio.json "$C/tomas/*/voz-dialogo-*.wav" $C/voces | tee /tmp/partir.txt
+    cl=$(grep -oP 'claridad \K[0-9.]+' /tmp/partir.txt | sort -n | tail -1)
+  fi
+  python3 -c "import sys; sys.exit(float('${cl:-0}') < .88)" && break
+done
 python3 -c "import sys; sys.exit(float('${cl:-0}') < .88)" || { echo "::error::La voz salió poco clara ($cl): no se guarda"; exit 1; }
 python3 tiempos.py $C && python3 grabar.py $C "${WEB:-../../moldea-web}/index.html" | tee /tmp/grabar.txt
 grep "^OJO" /tmp/grabar.txt | sed 's/^/::warning::/' || true
